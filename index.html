@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar Assistant</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="hero">
+        <p class="badge">Calendar Assistant</p>
+        <h1>像 AI 一样管理你的日程</h1>
+        <p class="subtitle">
+          输入自然语言安排事项，自动生成月历视图。灵感来自 callm.manus.space 的极简交互体验。
+        </p>
+        <form id="quickAddForm" class="quick-add">
+          <label for="quickInput" class="sr-only">快速添加事项</label>
+          <input
+            id="quickInput"
+            type="text"
+            placeholder="例如：明天下午 3 点与产品团队同步"
+            required
+          />
+          <button type="submit">添加事项</button>
+        </form>
+      </header>
+
+      <section class="calendar-shell">
+        <div class="calendar-toolbar">
+          <button id="prevMonth" aria-label="上个月">‹</button>
+          <h2 id="monthLabel"></h2>
+          <button id="nextMonth" aria-label="下个月">›</button>
+        </div>
+        <div id="calendarGrid" class="calendar-grid" role="grid"></div>
+      </section>
+
+      <section class="agenda">
+        <div class="agenda-header">
+          <h3>今日安排</h3>
+          <span id="todayLabel"></span>
+        </div>
+        <ul id="todayList"></ul>
+      </section>
+    </div>
+
+    <template id="eventTemplate">
+      <li class="event-item">
+        <p class="event-time"></p>
+        <p class="event-title"></p>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
